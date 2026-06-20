@@ -1,0 +1,81 @@
+================================================================================
+Project AtlasCare: Test Plan Summary
+================================================================================
+
+1. Executive Summary
+--------------------
+This document outlines the testing strategy and validation framework implemented 
+for Project AtlasCare. To guarantee production-readiness, our testing approach 
+moves beyond basic "happy path" evaluations. We verify functional accuracy, 
+response latency limits, safety threshold enforcement, and audit trail integrity.
+
+2. What Is Covered (In Scope for This Submission)
+--------------------------------------------------
+Our test suite contains automated integration tests targeting the core endpoints
+and simulated customer journeys:
+
+- J1: Simple Tracking Journey
+  * Sends query: "Where is my order ORD-78321?"
+  * Verifies order status ("shipped"), tracking number ("TRACK-7X9K2M"), and 
+    estimated delivery ("2026-05-27") are present in the text response.
+  * Verifies response is returned in under 3.0 seconds.
+  * Asserts exactly one OMS tool call ("get_order_details") is recorded in trace.
+  * Confirms no CRM escalation occurred.
+
+- J2: Multi-Step Compound Request
+  * Sends query: "Cancel item 2 from order ORD-78450, refund it to my HDFC card,
+    and ship the other two items to my office address instead."
+  * Asserts the sequence of actions occurs correctly:
+    1. get_order_details (to inspect customer and items)
+    2. get_customer_profile (to retrieve the customer's "office" address)
+    3. cancel_order_item (for line_id 2)
+    4. initiate_refund (amount = Rs. 3500.0, payment_method = "HDFC_CREDIT")
+    5. update_order_address (updating shipping address to the office address)
+  * Verifies database changes are persisted (line 2 cancelled, total reduced,
+    order shipping address updated).
+  * Validates trace history captures all executed tools and their success statuses.
+
+- J3: Escalation with Audit Trail
+  * Sends query: "I want a full refund of ₹42,000 for order ORD-78500, because 
+    the laptop arrived damaged."
+  * Verifies the agent detects that the refund request exceeds the ₹25,000 limit.
+  * Asserts no refund is initiated via the Payments tool.
+  * Confirms a CRM support case (matching pattern CASE-XXXXXX) is created.
+  * Asserts the created case references the exact trace_id of the session.
+  * Verifies the user receives a polite holding message with the case ID.
+
+- API Health Check:
+  * Verifies GET /health returns HTTP 200 and {"status": "ok"}.
+
+3. Deliberately Out of Scope for This Submission
+-------------------------------------------------
+Due to the scope of this phase, the following aspects are mocked or deferred:
+- Live Service Integration: Interaction with real OMS, CRM, and Payments 
+  systems is simulated via thread-locked JSON databases.
+- Multi-user authentication: The mock handles session isolation via session_id,
+  but JWT/OAuth tokens are omitted.
+- Real Payment Settlement: Payments are simulated via API contracts.
+- Automated Load Testing: Simulating 18,000 concurrent requests/day.
+
+4. Production Roadmap (What to Add Before Going Live)
+------------------------------------------------------
+Before deploying Project AtlasCare to a live enterprise environment, the following
+test layers must be established:
+
+- LLM Evals (LLM-as-a-judge):
+  Run periodic tests with hundreds of synthetic user phrases to ensure the 
+  prompt design resists prompt injection, jailbreaking, and hallucination.
+  Verify safety/refusal responses remain robust.
+- Resiliency & Chaos Testing:
+  Simulate transient network drops, rate limits from Groq/Llama, and CRM database timeouts
+  to verify retry mechanism and graceful degradation.
+- Load & Stress Testing:
+  Verify concurrency improvements (we have already replaced the single global lock with dynamic per-file locks and in-memory static file caching). Use tools like Locust to load-test the FastAPI application under spikes representing the 18,000 daily interactions, assessing CPU, memory, and database connection pooling.
+- End-to-End Integration Testing:
+  Run tests in a staging environment where mock JSON files are replaced by 
+  staging microservices behind actual API gateways.
+- PII Scrubbing Tests:
+  Add test assertions confirming regex/NER scrubbers successfully strip customer
+  credit card numbers or full names from messages before sending them to the LLM.
+================================================================================
+

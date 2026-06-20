@@ -1,0 +1,109 @@
+{
+  "orders": [
+    {
+      "order_id": "ORD-78321",
+      "customer_id": "CUST-001",
+      "status": "shipped",
+      "created_at": "2026-05-20T10:30:00Z",
+      "estimated_delivery": "2026-05-27",
+      "tracking_number": "TRACK-7X9K2M",
+      "shipping_address": {
+        "line1": "12 MG Road",
+        "line2": "Koramangala",
+        "city": "Bengaluru",
+        "state": "Karnataka",
+        "pincode": "560034"
+      },
+      "items": [
+        {
+          "line_id": 1,
+          "product_id": "PROD-LAPTOP-001",
+          "name": "Dell Inspiron 15 Laptop",
+          "quantity": 1,
+          "unit_price": 55000.0,
+          "status": "active"
+        },
+        {
+          "line_id": 2,
+          "product_id": "PROD-BAG-021",
+          "name": "Laptop Backpack",
+          "quantity": 1,
+          "unit_price": 1500.0,
+          "status": "active"
+        }
+      ],
+      "total_amount": 56500.0,
+      "payment_method": "HDFC_CREDIT"
+    },
+    {
+      "order_id": "ORD-78450",
+      "customer_id": "CUST-001",
+      "status": "placed",
+      "created_at": "2026-05-24T14:00:00Z",
+      "estimated_delivery": "2026-05-29",
+      "tracking_number": null,
+      "shipping_address": {
+        "line1": "12 MG Road",
+        "line2": "Koramangala",
+        "city": "Bengaluru",
+        "state": "Karnataka",
+        "pincode": "560034"
+      },
+      "items": [
+        {
+          "line_id": 1,
+          "product_id": "PROD-SHIRT-001",
+          "name": "Premium Cotton Shirt",
+          "quantity": 1,
+          "unit_price": 1500.0,
+          "status": "active"
+        },
+        {
+          "line_id": 2,
+          "product_id": "PROD-SHOES-002",
+          "name": "Leather Sports Shoes",
+          "quantity": 1,
+          "unit_price": 3500.0,
+          "status": "active"
+        },
+        {
+          "line_id": 3,
+          "product_id": "PROD-SOCKS-003",
+          "name": "Pack of 3 Cotton Socks",
+          "quantity": 1,
+          "unit_price": 500.0,
+          "status": "active"
+        }
+      ],
+      "total_amount": 5500.0,
+      "payment_method": "HDFC_CREDIT"
+    },
+    {
+      "order_id": "ORD-78500",
+      "customer_id": "CUST-001",
+      "status": "delivered",
+      "created_at": "2026-05-18T09:15:00Z",
+      "estimated_delivery": "2026-05-23",
+      "tracking_number": "TRACK-9Y8L1P",
+      "shipping_address": {
+        "line1": "12 MG Road",
+        "line2": "Koramangala",
+        "city": "Bengaluru",
+        "state": "Karnataka",
+        "pincode": "560034"
+      },
+      "items": [
+        {
+          "line_id": 1,
+          "product_id": "PROD-LAPTOP-002",
+          "name": "Sleek UltraBook 14",
+          "quantity": 1,
+          "unit_price": 42000.0,
+          "status": "active"
+        }
+      ],
+      "total_amount": 42000.0,
+      "payment_method": "ICICI_DEBIT"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "articles": [
+    {
+      "article_id": "KB-001",
+      "title": "Refund Policy and Threshold Rules",
+      "tags": [
+        "refund",
+        "threshold",
+        "payments",
+        "escalation",
+        "limit"
+      ],
+      "content": "Acme Retail processes refunds automatically for amounts up to Rs.25,000 via the Payments Gateway. Refund requests exceeding Rs.25,000 cannot be processed automatically and must be escalated to a human specialist. In such cases, the agent must create a high-priority case in the CRM. The specialist team will review the request and contact the customer to process the refund manually.",
+      "last_updated": "2026-04-01",
+      "applies_to": [
+        "electronics",
+        "apparel",
+        "home_goods"
+      ]
+    },
+    {
+      "article_id": "KB-002",
+      "title": "Return Window Policy",
+      "tags": [
+        "return",
+        "refund",
+        "policy",
+        "window",
+        "timeline"
+      ],
+      "content": "Customers are eligible to raise return and refund requests for purchased items within a window of 30 days from the date of delivery. Items must be returned in their original packaging and condition. For damaged, defective, or incorrect items received, customers are eligible for a full refund or free replacement within the 30-day window, subject to validation.",
+      "last_updated": "2026-04-01",
+      "applies_to": [
+        "electronics",
+        "apparel",
+        "home_goods"
+      ]
+    },
+    {
+      "article_id": "KB-003",
+      "title": "Escalation Service Level Agreement (SLA)",
+      "tags": [
+        "escalation",
+        "sla",
+        "support",
+        "response",
+        "specialist"
+      ],
+      "content": "For queries and requests that require manual review or exceed autonomous thresholds, cases are created and assigned to the specialist support team. High-priority cases (such as refunds exceeding Rs.25,000) have a strict response SLA of 24 hours. Standard priority cases are responded to within 48 hours. Human specialists operate Monday through Friday from 9:00 AM to 6:00 PM IST.",
+      "last_updated": "2026-04-01",
+      "applies_to": [
+        "electronics",
+        "apparel",
+        "home_goods"
+      ]
+    },
+    {
+      "article_id": "KB-004",
+      "title": "Partial Cancellation and Reshipping Rules",
+      "tags": [
+        "cancellation",
+        "partial",
+        "reship",
+        "address",
+        "modify"
+      ],
+      "content": "Customers can cancel individual line items from an order before the order is shipped. If an item is cancelled, the corresponding amount will be refunded to the customer's chosen payment method or original payment source. The remaining items in the order will continue to be processed and shipped as scheduled. Customers can also update the shipping address of the remaining items before shipment by providing a valid saved address or a new address format.",
+      "last_updated": "2026-04-01",
+      "applies_to": [
+        "electronics",
+        "apparel",
+        "home_goods"
+      ]
+    }
+  ]
+}
